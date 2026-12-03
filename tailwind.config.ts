@@ -61,8 +61,8 @@ export default {
         "gradient-end": "hsl(var(--gradient-end))",
       },
       fontFamily: {
-        sans: ['Inter Variable', 'system-ui', 'sans-serif'],
-        display: ['Cabinet Grotesk', 'Inter Variable', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",

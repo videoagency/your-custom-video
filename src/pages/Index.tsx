@@ -1,33 +1,28 @@
+import LandingNav from "@/components/LandingNav";
 import Hero from "@/components/Hero";
-import WhySection from "@/components/WhySection";
+import Testimonials from "@/components/Testimonials";
 import WhatWeCreate from "@/components/WhatWeCreate";
 import HowItWorks from "@/components/HowItWorks";
-import VideoSection from "@/components/VideoSection";
-import Features from "@/components/Features";
-import BookCallSection from "@/components/BookCallSection";
 import Comparison from "@/components/Comparison";
-import Testimonials from "@/components/Testimonials";
 import Pricing from "@/components/Pricing";
+import FAQ from "@/components/FAQ";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
-const Index = () => {
-  return (
-    <div className="min-h-screen">
+const Index = () => (
+  <>
+    <LandingNav />
+    <main>
       <Hero />
-      <WhySection />
+      <Testimonials />
       <WhatWeCreate />
       <HowItWorks />
-      <VideoSection />
-      <Features />
-      <BookCallSection />
       <Comparison />
-      <Testimonials />
       <Pricing />
+      <FAQ />
       <FinalCTA />
-      <Footer />
-    </div>
-  );
-};
-
+    </main>
+    <Footer />
+  </>
+);
 export default Index;

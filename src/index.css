@@ -5,129 +5,103 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 228 12% 12%;
-
+    --foreground: 228 10% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 228 12% 12%;
-
+    --card-foreground: 228 10% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 228 12% 12%;
-
-    --primary: 224 76% 48%;
+    --popover-foreground: 228 10% 16%;
+    --primary: 275 54% 43%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 262 60% 54%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 225 14% 96%;
-    --muted-foreground: 225 8% 46%;
-
-    --accent: 224 76% 48%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 84.2% 60.2%;
+    --secondary: 225 12% 95%;
+    --secondary-foreground: 228 10% 16%;
+    --muted: 225 12% 96%;
+    --muted-foreground: 225 7% 39%;
+    --accent: 275 40% 95%;
+    --accent-foreground: 275 54% 35%;
+    --destructive: 0 75% 45%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 225 14% 92%;
-    --input: 225 14% 92%;
-    --ring: 224 76% 48%;
-
-    --radius: 0.75rem;
-
-    --gradient-start: 224 76% 48%;
-    --gradient-end: 262 60% 54%;
-
-    --shadow-primary: 224 76% 48%;
-    --shadow-secondary: 262 60% 54%;
-
-    /* Surface variants */
-    --surface-elevated: 225 20% 98%;
-    --surface-sunken: 225 14% 95%;
+    --border: 225 10% 87%;
+    --input: 225 10% 87%;
+    --ring: 275 54% 43%;
+    --radius: 0.5rem;
+    --surface-elevated: 225 12% 98%;
+    --surface-sunken: 225 12% 94%;
+    --gradient-start: 275 54% 43%;
+    --gradient-end: 275 54% 43%;
+    --shadow-primary: 275 54% 43%;
+    --shadow-secondary: 228 10% 16%;
   }
-
   .dark {
-    --background: 228 18% 6%;
-    --foreground: 0 0% 97%;
-
-    --card: 228 16% 10%;
-    --card-foreground: 0 0% 97%;
-
-    --popover: 228 16% 10%;
-    --popover-foreground: 0 0% 97%;
-
-    --primary: 224 76% 56%;
+    --background: 228 12% 9%;
+    --foreground: 0 0% 96%;
+    --card: 228 12% 12%;
+    --card-foreground: 0 0% 96%;
+    --popover: 228 12% 12%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 275 48% 48%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 262 60% 60%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 228 14% 16%;
-    --muted-foreground: 225 8% 58%;
-
-    --accent: 224 76% 56%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 228 14% 16%;
-    --input: 228 14% 16%;
-    --ring: 224 76% 56%;
-
-    --surface-elevated: 228 16% 12%;
-    --surface-sunken: 228 18% 5%;
+    --secondary: 228 10% 19%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 228 10% 16%;
+    --muted-foreground: 225 8% 72%;
+    --accent: 275 24% 22%;
+    --accent-foreground: 0 0% 96%;
+    --border: 228 10% 27%;
+    --input: 228 10% 27%;
+    --ring: 275 48% 60%;
+    --surface-elevated: 228 12% 12%;
+    --surface-sunken: 228 12% 7%;
   }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.011em;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: 0;
   }
-
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Inter', system-ui, sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: 0;
     color: hsl(var(--foreground));
+  }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+}
+
+@layer components {
+  .page-container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+  .section-padding { padding-block: 40px; }
+  .hero-section { padding-block: 32px 40px; }
+  .hero-title { font-size: 36px; line-height: 1.1; }
+  .section-title { font-size: 28px; line-height: 1.2; font-weight: 800; }
+  .brand-logo { position: relative; display: block; width: 132px; height: 70px; overflow: hidden; }
+  .brand-logo img { position: absolute; width: 132px; height: 132px; max-width: none; left: 0; top: -28px; }
+  .comparison-table th, .comparison-table td { padding: 18px 8px; vertical-align: top; overflow-wrap: anywhere; }
+  .comparison-table th:first-child { padding-left: 0; }
+  .comparison-table th:last-child, .comparison-table td:last-child { padding-right: 0; }
+  .example-placeholder::before, .example-placeholder::after {
+    content: ''; position: absolute; inset: 0 auto 0 28%; width: 1px; background: hsl(var(--border) / 0.6); transform: rotate(30deg) scaleY(1.6);
+  }
+  .example-placeholder::after { left: 72%; }
+  @media (min-width: 640px) {
+    .page-container { width: min(1120px, calc(100% - 64px)); }
+    .section-padding { padding-block: 64px; }
+    .hero-section { padding-block: 32px 64px; }
+    .hero-title { font-size: 56px; }
+    .section-title { font-size: 36px; }
+    .comparison-table th, .comparison-table td { padding: 22px 24px; }
   }
 }
 
 @layer utilities {
-  .gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)) 0%, hsl(var(--gradient-end)) 100%);
-  }
+  .shadow-elevated { box-shadow: 0 2px 4px hsl(var(--foreground) / 0.04), 0 12px 32px -12px hsl(var(--foreground) / 0.14); }
+  .shadow-glow { box-shadow: 0 1px 3px hsl(var(--foreground) / 0.06); }
+  .shadow-glow-lg { box-shadow: 0 6px 20px -8px hsl(var(--shadow-primary) / 0.2); }
+}
 
-  .gradient-text {
-    @apply gradient-primary bg-clip-text text-transparent;
-  }
-
-  .shadow-glow {
-    box-shadow: 0 1px 2px 0 hsl(var(--foreground) / 0.04),
-                0 1px 3px 0 hsl(var(--foreground) / 0.06);
-  }
-
-  .shadow-glow-lg {
-    box-shadow: 0 4px 6px -1px hsl(var(--foreground) / 0.05),
-                0 10px 25px -5px hsl(var(--shadow-primary) / 0.12);
-  }
-
-  .shadow-elevated {
-    box-shadow: 0 0 0 1px hsl(var(--border)),
-                0 2px 4px 0 hsl(var(--foreground) / 0.04),
-                0 8px 24px -4px hsl(var(--foreground) / 0.08);
-  }
-
-  .section-padding {
-    @apply py-28 sm:py-36 px-4 sm:px-6 lg:px-8;
-  }
-
-  .section-padding-compact {
-    @apply py-20 sm:py-28 px-4 sm:px-6 lg:px-8;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
