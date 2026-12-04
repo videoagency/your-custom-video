@@ -26,14 +26,19 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
       - name: Install dependencies
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: Clean old docs folder
         run: rm -rf docs
 
       - name: Build
-        run: npm run build
+        run: bun run build
 
       - name: Copy CNAME to dist
         run: cp public/CNAME dist/CNAME
